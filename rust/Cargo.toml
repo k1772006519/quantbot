@@ -1,0 +1,49 @@
+[package]
+name = "quant_bot"
+version = "3.1.0"
+edition = "2021"
+rust-version = "1.81"
+description = "미국주식 AI 퀀트 봇 v3.1 - Rust 네이티브 데스크톱 앱"
+authors = ["k1772006519"]
+
+[lib]
+name = "quant_bot"
+path = "src/lib.rs"
+
+[[bin]]
+name = "quant_bot"
+path = "src/main.rs"
+
+[dependencies]
+# 네이티브 창(GUI) — 브라우저/WebView2 없이 동작하는 egui/eframe
+eframe = { version = "0.31", default-features = false, features = ["glow", "default_fonts", "x11", "wayland"] }
+egui = "0.31"
+egui_plot = "0.32"
+
+# SQLite — 외부 DLL 없이 정적 링크
+rusqlite = { version = "0.40", features = ["bundled"] }
+
+# 비동기 HTTP — rustls(순수 Rust TLS, OpenSSL 의존 없음)
+tokio = { version = "1", features = ["rt-multi-thread", "time", "sync", "macros", "fs"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls-webpki-roots"] }
+
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = { version = "0.4", features = ["serde"] }
+chrono-tz = "0.10"
+anyhow = "1"
+csv = "1"
+
+[profile.release]
+opt-level = 2
+lto = false
+codegen-units = 16
+panic = "abort"
+strip = true
+
+[profile.dev]
+opt-level = 0
+debug = 0
+
+[dev-dependencies]
+rusqlite = { version = "0.40", features = ["bundled"] }

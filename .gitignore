@@ -1,0 +1,23 @@
+# runtime data — never commit
+data/
+*.db
+*.db-journal
+.env
+.streamlit/secrets.toml
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# rust
+rust/target/
+
+# windows builds / archives
+*.exe
+*.zip
+
+# logs
+logs/
+*.log
