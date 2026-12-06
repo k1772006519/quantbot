@@ -30,11 +30,14 @@ jobs:
           cache: npm
           cache-dependency-path: app/package-lock.json
 
-      - name: Set up JDK 17
+      - name: Set up JDK 21
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: "17"
+          # Capacitor 8.6.3은 Java 21을 요구함 (sourceCompatibility VERSION_21).
+          # JDK 17로는 "invalid source release: 21"로 빌드 실패
+          # (2026-12-06 실행 47603764973, 56초 실패).
+          java-version: "21"
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
