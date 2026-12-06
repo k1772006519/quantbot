@@ -1,0 +1,1 @@
+{"dependencies":{"@capacitor/android":"8.6.3","@capacitor/core":"8.6.3"},"description":"미국주식 AI 퀀트봇 — 모의 운용 대시보드 (Capacitor 네이티브 래퍼, 로컬 번들만 사용)","devDependencies":{"@capacitor/cli":"8.6.3","typescript":"^7.0.2"},"name":"quantbot-app","private":true,"scripts":{"open:android":"npx cap open android","sync":"npx cap sync","sync:android":"npx cap sync android"},"version":"1.0.0"}

@@ -1,0 +1,17 @@
+# Node / Capacitor
+node_modules/
+
+# Android build outputs
+android/.gradle/
+android/app/build/
+android/build/
+android/*.iml
+android/local.properties
+android/.idea/
+android/capacitor-cordova-android-plugins/build/
+
+# Gradle wrapper cache (runner downloads its own)
+.gradle/
+
+# macOS / editors
+.DS_Store

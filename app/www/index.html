@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>퀀트봇 — 모의 운용 대시보드</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div>
+    <h1>퀀트봇 <span class="sub">미국주식 AI 모의 운용</span></h1>
+    <p class="meta">기준 2026-12-05 08:06 KST · 모의 3주차 · 전략 v2.1 · 코드 v1.9.3 / 엔진 v2.5</p>
+  </div>
+  <span class="badge-paper">PAPER · 모의</span>
+</header>
+
+<div class="lock-banner" role="alert">
+  <strong>모의 모드입니다. 실제 돈이 들어가지 않습니다.</strong><br>
+  실전 주문은 3중 잠금으로 차단됨 (잠금 유효 · 실전 주문 불가). 이 앱에는 매수·매도 버튼이 없습니다.
+</div>
+
+<!-- 첫 화면: 핵심 4요소만 -->
+<main>
+<section class="hero" aria-label="핵심 요약">
+  <div class="hero-card">
+    <span class="label">총액 (평가자산)</span>
+    <strong class="big">$149.32</strong>
+    <span class="hint">원화 약 196,816원 (−3,184원)</span>
+  </div>
+  <div class="hero-card">
+    <span class="label">누적 수익률</span>
+    <strong class="big neg">−0.50%</strong>
+    <span class="hint">원금 $150.07 대비 (200,000원)</span>
+  </div>
+  <div class="hero-card">
+    <span class="label">현금</span>
+    <strong class="big">$83.62</strong>
+    <span class="hint">주식 평가액 $65.71</span>
+  </div>
+  <div class="hero-card">
+    <span class="label">모의 · 잠금 상태</span>
+    <strong class="big small">PAPER</strong>
+    <span class="hint">실전 차단 · 3중 잠금 유효</span>
+  </div>
+</section>
+
+<p class="today-line">오늘(12-05) +0.1073% · 레짐 <strong>BEAR</strong> · 환율 1,318.08원/$</p>
+
+<section class="refresh" aria-label="시세 새로고침">
+  <button id="refreshBtn" type="button">시세 새로고침</button>
+  <p id="refreshStatus" class="status">검증 스냅샷 가격 표시 중 (2026-12-05 08:06 KST 기준)</p>
+  <p class="status weekend">주말 — 표시 시세는 금요일 종가 기준일 수 있습니다.</p>
+</section>
+
+<nav class="tabs" role="tablist" aria-label="상세 정보">
+  <button type="button" role="tab" data-tab="holdings" class="active" aria-selected="true">보유 종목</button>
+  <button type="button" role="tab" data-tab="today" aria-selected="false">오늘 신호</button>
+  <button type="button" role="tab" data-tab="daily" aria-selected="false">일일 결산</button>
+  <button type="button" role="tab" data-tab="pnl" aria-selected="false">손익 · 거래</button>
+  <button type="button" role="tab" data-tab="strategy" aria-selected="false">전략 v2.1</button>
+  <button type="button" role="tab" data-tab="backtest" aria-selected="false">백테스트</button>
+  <button type="button" role="tab" data-tab="engine" aria-selected="false">엔진 · AI</button>
+  <button type="button" role="tab" data-tab="misc" aria-selected="false">입금 · 결정 대기</button>
+</nav>
+
+<!-- 보유 종목 -->
+<section id="tab-holdings" class="panel active" role="tabpanel">
+  <h2>보유 종목 4종 <span class="note">주식 평가액 합계 $65.71 (현금 $83.62와 합쳐 총 $149.32)</span></h2>
+  <article class="stock">
+    <header><strong>AAPL</strong> <span class="qty">0.026주</span> <span class="mv">평가 $8.99</span></header>
+    <dl>
+      <div><dt>평단</dt><dd>$354.88</dd></div>
+      <div><dt>현재가</dt><dd class="price" data-ticker="AAPL">$345.87</dd></div>
+      <div><dt>손절가 (스탑)</dt><dd>$345.695</dd></div>
+      <div><dt>미실현 손익</dt><dd class="neg">−$0.2343 (−2.54%)</dd></div>
+    </dl>
+  </article>
+  <article class="stock">
+    <header><strong>SCHD</strong> <span class="qty">0.527주</span> <span class="mv">평가 $18.82</span></header>
+    <dl>
+      <div><dt>평단</dt><dd>$35.29</dd></div>
+      <div><dt>현재가</dt><dd class="price" data-ticker="SCHD">$35.71</dd></div>
+      <div><dt>손절가 (스탑)</dt><dd>$34.7527</dd></div>
+      <div><dt>미실현 손익</dt><dd class="pos">+$0.2213 (+1.19%)</dd></div>
+    </dl>
+  </article>
+  <article class="stock">
+    <header><strong>GLD</strong> <span class="qty">0.034주</span> <span class="mv">평가 $11.79</span></header>
+    <dl>
+      <div><dt>평단</dt><dd>$327.45</dd></div>
+      <div><dt>현재가</dt><dd class="price" data-ticker="GLD">$346.91</dd></div>
+      <div><dt>손절가 (스탑)</dt><dd>$332.1138</dd></div>
+      <div><dt>미실현 손익</dt><dd class="pos">+$0.6616 (+5.94%)</dd></div>
+    </dl>
+  </article>
+  <article class="stock">
+    <header><strong>MSFT</strong> <span class="qty">0.058주</span> <span class="mv">평가 $26.10</span></header>
+    <dl>
+      <div><dt>평단</dt><dd>$450.00</dd></div>
+      <div><dt>현재가</dt><dd class="price" data-ticker="MSFT">$450.00</dd></div>
+      <div><dt>손절가 (스탑)</dt><dd>$417.298</dd></div>
+      <div><dt>미실현 손익</dt><dd>$0.00 (0.00%)</dd></div>
+    </dl>
+    <p class="note">2026-12-05 08:06:20 매수. 과매도 저점 분할매수 (BEAR, RSI14 27.0 ≤ 38)</p>
+  </article>
+  <p class="note">모든 보유 종목은 모의(PAPER) 계좌, 봇(BOT)이 산 것입니다.</p>
+</section>
+
+<!-- 오늘 신호 -->
+<section id="tab-today" class="panel" role="tabpanel">
+  <h2>오늘 신호 확인 <span class="note">2026-12-05 · 엔진이 두 번 돌았음 (08:05:58, 08:06:03 — 동일 판정 반복)</span></h2>
+  <ul class="signal-summary">
+    <li class="sig-buy"><strong>체결 1건</strong> — MSFT 매수 (아래 거래 로그 참고)</li>
+    <li class="sig-block"><strong>차단 1건</strong> — MSFT 중복 주문 방지 (10분 이내 이미 체결됨)</li>
+    <li class="sig-hold"><strong>보유 유지 3건</strong> — AAPL · GLD · SCHD</li>
+    <li class="sig-skip"><strong>건너뜀 5건</strong> — 아래 참고</li>
+  </ul>
+  <h3>건너뛴 종목 (스킵 5건)</h3>
+  <table>
+    <thead><tr><th>종목</th><th>이유</th></tr></thead>
+    <tbody>
+      <tr><td>SPY</td><td>추세 약세</td></tr>
+      <tr><td>QQQ</td><td>추세 약세</td></tr>
+      <tr><td>SOXX</td><td>갭 −5.04%</td></tr>
+      <tr><td>NVDA</td><td>갭 −6.99%</td></tr>
+      <tr><td>TLT</td><td>추세 약세</td></tr>
+    </tbody>
+  </table>
+  <p class="note">참고: 스냅샷 메모에 "체결 0건 / 차단 6건"이라 적힌 것은 집계 오류입니다. 실제는 체결 1건 · 차단 1건 · 건너뜀 5건입니다.</p>
+</section>
+
+<!-- 일일 결산 -->
+<section id="tab-daily" class="panel" role="tabpanel">
+  <h2>일일 결산 <span class="note">최근 4일 · 매일 08:00 결산 기준</span></h2>
+  <table>
+    <thead><tr><th>날짜</th><th>총액</th><th>현금</th><th>주식가치</th><th>일일 수익률</th><th>누적 수익률</th><th>레짐</th></tr></thead>
+    <tbody>
+      <tr><td>2026-12-05</td><td>$149.32</td><td>$83.62</td><td>$65.71</td><td class="pos">+0.1073%</td><td class="neg">−0.50%</td><td>BEAR</td></tr>
+      <tr><td>2026-12-04</td><td>$149.16</td><td>$109.73</td><td>$39.43</td><td class="pos">+0.126%</td><td class="neg">−0.61%</td><td>BULL</td></tr>
+      <tr><td>2026-12-03</td><td>$111.07</td><td>$71.78</td><td>$39.29</td><td class="pos">+0.2346%</td><td class="neg">−0.94%</td><td>BULL</td></tr>
+      <tr><td>2026-12-02</td><td>$110.81</td><td>$44.74</td><td>$66.07</td><td class="neg">−0.6545%</td><td class="neg">−1.17%</td><td>BULL</td></tr>
+    </tbody>
+  </table>
+  <p class="note">12-04 총액이 12-03보다 크게 오른 것은 12-04 08:10에 3주차 50,000원($37.95)이 충전됐기 때문입니다. 레짐은 12-04 BULL에서 12-05 BEAR로 하루 만에 바뀌었습니다.</p>
+</section>
+
+<!-- 손익 · 거래 -->
+<section id="tab-pnl" class="panel" role="tabpanel">
+  <h2>손익</h2>
+  <dl class="kv">
+    <div><dt>실현 손익 (팔아서 확정된 것)</dt><dd class="neg">−$1.32</dd></div>
+    <div><dt>수수료 차감 후 실현 손익</dt><dd class="neg">−$1.34</dd></div>
+    <div><dt>수수료 누적</dt><dd>$0.065</dd></div>
+    <div><dt>최대 낙폭 (MDD, 3주 누적)</dt><dd class="neg">−2.59%</dd></div>
+    <div><dt>승률</dt><dd>0% (판 종목 2건 모두 손실)</dd></div>
+    <div><dt>오늘 변동 (12-05)</dt><dd class="pos">+0.1073%</dd></div>
+    <div><dt>원화 환산</dt><dd>196,816원 (−3,184원, −1.59%, 환율 1,318.08)</dd></div>
+  </dl>
+  <h3>판 종목 내역 (손절 2건)</h3>
+  <table>
+    <thead><tr><th>날짜</th><th>종목</th><th>손익</th><th>비고</th></tr></thead>
+    <tbody>
+      <tr><td>2026-11-20</td><td>SCHD</td><td class="neg">−$0.4973</td><td>손절</td></tr>
+      <tr><td>2026-12-03</td><td>TLT</td><td class="neg">−$0.8272</td><td>손절</td></tr>
+    </tbody>
+  </table>
+  <h3>2026-12-05 거래 로그</h3>
+  <table>
+    <thead><tr><th>시각</th><th>종목</th><th>내용</th><th>상태</th></tr></thead>
+    <tbody>
+      <tr><td>08:06:20</td><td>MSFT</td><td>매수 0.058주 @ $450.00 (금액 $26.10, 수수료 $0.0131)<br>과매도 저점 분할매수 (BEAR, RSI14 27.0 ≤ 38)<br>주문 ID qb-paper-f54d296e1a0643499445</td><td class="pos">체결됨</td></tr>
+      <tr><td>08:06:23</td><td>MSFT</td><td>매수 0.058주 @ $450.00 — 중복 주문 방지: 10분 이내(08:06:20)에 이미 체결됨</td><td class="neg">차단됨</td></tr>
+    </tbody>
+  </table>
+  <p class="note">전체 기준 (2026-11-13 ~ 2026-12-05): 체결 8건 · 차단 1건 · 총 9건.</p>
+</section>
+
+<!-- 전략 -->
+<section id="tab-strategy" class="panel" role="tabpanel">
+  <h2>전략 v2.1 <span class="note">BEAR Oversold Dip-Buy &amp; Defensive ETF Mix (2026-11-27 적용)</span></h2>
+  <dl class="kv">
+    <div><dt>사는 조건 (진입)</dt><dd>EMA10/30 교차 + SMA50 확인 (종가 기준, 돌파 매수)</dd></div>
+    <div><dt>파는 조건 (손절)</dt><dd>ATR(14) × 3 샹들리에 스탑 · 약세장(BEAR) 트레일 1.75×ATR</dd></div>
+    <div><dt>과매도 분할매수</dt><dd>BEAR 레짐에서 RSI14 ≤ 38이면 정상 비중의 70%로 분할매수 (DB 설정값 38 / 0.7이 실운용 기준. 코드 기본값은 35 / 0.4라 설정 없는 새 DB에서는 기본값으로 동작하니 주의)</dd></div>
+    <div><dt>방어 ETF</dt><dd>TLT (채권) · GLD (금)</dd></div>
+    <div><dt>살 수 있는 종목 (9종)</dt><dd>SPY · QQQ · SOXX · NVDA · AAPL · MSFT · SCHD · TLT · GLD</dd></div>
+  </dl>
+  <h3>리스크 규칙</h3>
+  <ul>
+    <li>종목당 리스크 3% · 포트폴리오 열 상한 5%</li>
+    <li>최소 보유 5일 · 최소 거래 $1.00</li>
+    <li>VIX 필터 적용 (급등 구간 신규 매수 차단)</li>
+    <li>중복 주문 방지 10분 · 미체결 주문 자동취소 20시간 · 갭 가드 4.5%</li>
+  </ul>
+  <p class="note">최근 실제 사례: 2026-12-05 MSFT 매수 0.058주 @ $450.00 (RSI14 27.0 ≤ 38)</p>
+</section>
+
+<!-- 백테스트 -->
+<section id="tab-backtest" class="panel" role="tabpanel">
+  <h2>백테스트 비교 <span class="note">2021-12-02 ~ 2026-12-01, 1,254일 (수수료 편도 10bp + 슬리피지 편도 10bp, 신호 당일 종가 체결)</span></h2>
+  <p class="warn"><strong>백테스트 수치(과거 시뮬레이션)입니다. 실운용 수익이 아닙니다.</strong> 과거 성과가 미래를 보장하지 않습니다.</p>
+  <table>
+    <thead><tr><th>안</th><th>총 수익률</th><th>최대 낙폭 (MDD)</th><th>샤프</th></tr></thead>
+    <tbody>
+      <tr><td><strong>안 B</strong> (TQQQ/SOXL 레버리지 모멘텀 위성안)</td><td class="pos">+181.24%</td><td class="neg">38.07%</td><td>0.70</td></tr>
+      <tr><td>기준선 (v2.0 백테스터, TQQQ/SOXL 미포함)</td><td class="pos">+101.98%</td><td class="neg">16.70%</td><td>0.99</td></tr>
+    </tbody>
+  </table>
+  <p class="note">안 B는 수익은 높지만 낙폭이 기준선의 2배 이상 큽니다. 안 B는 사용자 결정 대기 중이라 위성 모의에 추가하지 않았습니다 (비교 표시만 함). v2.1 백테스터는 아직 미구현이라 기준선에는 v2.1 규칙(과매도 분할매수 · 방어 ETF)이 반영되지 않았습니다. 참고: 안 A +0.88% / MDD 34.61% · 안 C +29.94% / MDD 32.35% · TQQQ 단순 보유 +34.22% / MDD 81.36% · SOXL 단순 보유 −27.94% / MDD 90.51%.</p>
+</section>
+
+<!-- 엔진 · AI -->
+<section id="tab-engine" class="panel" role="tabpanel">
+  <h2>엔진 상태</h2>
+  <dl class="kv">
+    <div><dt>타임존 수정</dt><dd class="pos">완료 — 시각 기록 · 비교를 KST(Asia/Seoul)로 통일</dd></div>
+    <div><dt>테스트</dt><dd class="pos">681/681 전부 통과 (기존 672개 + 신규 회귀 테스트 9개)</dd></div>
+    <div><dt>PAPER 드라이런 검증</dt><dd class="pos">완료 — MSFT 매수 체결 후 즉시 재주문 차단 확인, 실제 주문 없음 (KIS/TOSS 0건)</dd></div>
+    <div><dt>백테스터 v2.1</dt><dd>미구현 (설계 문서까지만 작성됨, 구현 약 2~3일 예상)</dd></div>
+    <div><dt>Rust 앱 v3.1.0</dt><dd>전략 v2.0 (방어 ETF · 과매도 분할매수 미이식). 테스트 136개 주장이나 이 VM에 cargo/rustc 미설치로 실행은 미검증.</dd></div>
+  </dl>
+  <h3>AI 상태</h3>
+  <p>AI 백엔드 LOCAL(localhost:11434 Ollama)이 이 VM에서 동작하지 않아 AI 호출 전부 실패했습니다 (검증 시점 3/3, 마지막 실패 2026-12-05 08:06:11 KST).</p>
+  <p><strong>4번째 실패는 피클 실행 문제가 아닙니다.</strong> 2026-12-05 19:36 KST Muse 검증 테스트 실행이 추출본 trading.db에 기록한 것입니다. 증거: zip 원본 DB는 3/3(마지막 호출 08:06:11 KST, 피클 Windows 실행), 추출본 DB는 4/4로 마지막 호출 "10:36:13"(= 19:36:13 KST, 이 VM UTC naive 기록 — 타임존 결함의 증거), DB 수정 시각 19:36:13 KST = 검증 테스트 실행 시간대, 새 쿨다운 만료 19:38:13 KST (19:36:13 + 120초). 원인 코드: database.py의 bump_ai_usage()가 AI 호출 시도마다 실제 DB에 실패를 기록하고, 테스트가 그 경로를 실행하면서 추출본 DB에 썼습니다.</p>
+  <p><strong>엔진은 지금 룰 기반 폴백으로 동작 중입니다.</strong> AI 백엔드 처리 방식(무료 LLM API 연결 설정 또는 AI 비활성화)은 엔진 쪽에서 별도로 작업 중입니다.</p>
+  <p class="note">AI 쿨다운은 약 2분입니다 (COOLDOWN_CONNECTION = 120초). "1시간"은 상한값(COOLDOWN_MAX = 3600초)과의 혼동입니다.</p>
+  <h3>주의사항 (검증에서 확인된 것)</h3>
+  <ul>
+    <li>스냅샷 메모 "체결 0건 / 차단 6건"은 집계 오류 — 실제는 체결 1건 · 차단 1건 · 건너뜀 5건입니다.</li>
+    <li>12-04 주간 리포트 레짐 표기 BULL과 12-05 BEAR — 날짜가 달라 직접 모순은 아니나 레짐이 하루 만에 뒤집힌 점은 참고.</li>
+    <li>토스증권 실주문 · Windows 실기 GUI는 미검증입니다.</li>
+  </ul>
+</section>
+
+<!-- 입금 · 결정 대기 -->
+<section id="tab-misc" class="panel" role="tabpanel">
+  <h2>입금 내역</h2>
+  <p>4회 × 50,000원 = <strong>200,000원 ($150.07)</strong> · 매주 금요일 충전</p>
+  <table>
+    <thead><tr><th>날짜 (KST)</th><th>금액</th><th>환율</th><th>달러</th><th>비고</th></tr></thead>
+    <tbody>
+      <tr><td>2026-11-13 21:50</td><td>50,000원</td><td>1,337.32</td><td>$37.40</td><td>초기 시드 입금 (Week 0)</td></tr>
+      <tr><td>2026-11-20 08:01</td><td>50,000원</td><td>1,333.66</td><td>$37.49</td><td>1주차 금요일 정기 시드 충전</td></tr>
+      <tr><td>2026-11-27 08:05</td><td>50,000원</td><td>1,343.05</td><td>$37.23</td><td>2주차 금요일 정기 시드 충전</td></tr>
+      <tr><td>2026-12-04 08:10</td><td>50,000원</td><td>1,317.46</td><td>$37.95</td><td>3주차 금요일 정기 시드 충전</td></tr>
+    </tbody>
+  </table>
+  <h2>결정 대기 4건 <span class="note">사용자 결정이 필요합니다 — 임의로 정하지 않았습니다</span></h2>
+  <ol class="decisions">
+    <li><strong>안 B 위성 모의 추가 여부</strong> — [기존 v2.1만 유지] vs [안 B TQQQ/SOXL 위성 모의 추가] · 12-02 질문 후 무응답</li>
+    <li><strong>4주차 5만 원 충전일</strong> — [2026-12-11 (금)] vs [2026-12-13] · 미검증: action.md 파일이 인계 자료에 없어 불일치 여부 확인 불가</li>
+    <li><strong>피클의 매일 08:00 모의투자 일일 보고를 뮤즈가 이어받을지 여부</strong> — 결정 대기</li>
+    <li><strong>첫 기술 작업 선택</strong> — [① Rust v2.1 이식] vs [② 백테스터 v2.1 반영] vs [③ 타임존 결함 수정 선행] · ③은 2026-12-05 밤 선행 완료</li>
+  </ol>
+</section>
+</main>
+
+<footer>
+  <p>이 화면의 모든 수치는 2026-12-05 검증 리포트와 trading.db 대조로 확인된 값입니다 (기준 2026-12-05 08:06 KST). 확인하지 못한 항목은 "미검증"으로 표기합니다.</p>
+  <p>모의 운용이며, 이 앱은 조회 전용입니다. 매수·매도·잠금 해제 기능이 없습니다.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

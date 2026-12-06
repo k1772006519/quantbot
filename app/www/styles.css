@@ -1,0 +1,174 @@
+/* 퀀트봇 모의 운용 대시보드 — 시스템 폰트만 사용, 외부 리소스 없음 */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  background: #f4f6f8;
+  color: #1a1d21;
+  line-height: 1.55;
+  -webkit-text-size-adjust: 100%;
+}
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  background: #111827;
+  color: #fff;
+}
+.topbar h1 { margin: 0; font-size: 20px; }
+.topbar h1 .sub { font-size: 13px; font-weight: 400; color: #cbd5e1; }
+.topbar .meta { margin: 4px 0 0; font-size: 12px; color: #94a3b8; }
+.badge-paper {
+  flex-shrink: 0;
+  background: #f59e0b;
+  color: #111827;
+  font-weight: 700;
+  font-size: 13px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.lock-banner {
+  margin: 12px 16px 0;
+  padding: 12px 14px;
+  background: #fef3c7;
+  border: 1px solid #f59e0b;
+  border-radius: 10px;
+  font-size: 14px;
+}
+main { padding: 0 16px 24px; max-width: 720px; margin: 0 auto; }
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 16px;
+}
+.hero-card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 14px;
+}
+.hero-card .label { display: block; font-size: 13px; color: #64748b; margin-bottom: 4px; }
+.hero-card .big { display: block; font-size: 26px; line-height: 1.2; }
+.hero-card .big.small { font-size: 24px; }
+.hero-card .hint { display: block; font-size: 12px; color: #64748b; margin-top: 4px; }
+.pos { color: #047857; }
+.neg { color: #b91c1c; }
+.today-line { font-size: 14px; margin: 14px 2px 0; }
+.refresh { margin-top: 14px; }
+.refresh button {
+  font: inherit;
+  font-weight: 700;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 10px;
+  background: #2563eb;
+  color: #fff;
+  cursor: pointer;
+}
+.refresh button:disabled { background: #94a3b8; cursor: default; }
+.refresh .status { font-size: 13px; color: #475569; margin: 8px 0 0; }
+.refresh .status.weekend { color: #92400e; }
+.tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  margin-top: 18px;
+  padding-bottom: 4px;
+  -webkit-overflow-scrolling: touch;
+}
+.tabs button {
+  flex-shrink: 0;
+  font: inherit;
+  font-size: 14px;
+  padding: 8px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  background: #fff;
+  color: #334155;
+  cursor: pointer;
+}
+.tabs button.active { background: #111827; color: #fff; border-color: #111827; }
+.panel { display: none; margin-top: 16px; }
+.panel.active { display: block; }
+.panel h2 { font-size: 18px; margin: 0 0 10px; }
+.panel h2 .note { font-size: 13px; font-weight: 400; color: #64748b; }
+.panel h3 { font-size: 16px; margin: 20px 0 8px; }
+.note { font-size: 13px; color: #64748b; }
+.warn {
+  background: #fef2f2;
+  border: 1px solid #fca5a5;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 14px;
+}
+.stock {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+.stock header { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.stock header strong { font-size: 18px; }
+.stock .qty { font-size: 14px; color: #334155; }
+.stock .mv { margin-left: auto; font-size: 13px; color: #64748b; }
+.stock dl { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; margin: 10px 0 0; }
+.stock dl div { display: flex; justify-content: space-between; font-size: 14px; }
+.stock dt { color: #64748b; }
+.stock dd { margin: 0; font-weight: 600; }
+.stock .note { margin: 10px 0 0; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  font-size: 14px;
+}
+th, td { padding: 9px 8px; border-bottom: 1px solid #e2e8f0; text-align: left; vertical-align: top; }
+th { background: #f1f5f9; font-size: 13px; color: #475569; }
+.kv { margin: 0; }
+.kv div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+.kv dt { color: #475569; }
+.kv dd { margin: 0; font-weight: 600; text-align: right; }
+ul, ol { padding-left: 20px; font-size: 14px; }
+li { margin-bottom: 6px; }
+.signal-summary { list-style: none; padding: 0; }
+.signal-summary li {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-left-width: 5px;
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+}
+.sig-buy { border-left-color: #047857; }
+.sig-block { border-left-color: #b91c1c; }
+.sig-hold { border-left-color: #2563eb; }
+.sig-skip { border-left-color: #94a3b8; }
+.decisions li { margin-bottom: 10px; }
+footer {
+  padding: 16px;
+  font-size: 12px;
+  color: #64748b;
+  border-top: 1px solid #e2e8f0;
+}
+footer p { margin: 4px 0; }
+.price.updated { color: #047857; }
+@media (max-width: 380px) {
+  .hero-card .big { font-size: 22px; }
+  .stock dl { grid-template-columns: 1fr; }
+}
