@@ -38,6 +38,11 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          # 액션 기본값 packages: "tools platform-tools"인데
+          # "tools" 패키지는 SDK 저장소에서 오래전에 제거돼 sdkmanager가 exit 1로 실패함
+          # (2026-12-06 실행 47603145199, 19초 실패). platform-tools만 명시.
+          packages: platform-tools
 
       - name: Install required SDK packages
         run: |
